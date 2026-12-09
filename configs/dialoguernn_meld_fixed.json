@@ -1,0 +1,32 @@
+{
+  "driver": "dialoguernn_meld",
+  "dataset": "meld",
+  "args": {
+    "no_cuda": false,
+    "lr": 0.001,
+    "l2": 1e-05,
+    "dropout": 0.25,
+    "batch_size": 64,
+    "epochs": 100,
+    "attention": true,
+    "tensorboard": false,
+    "classify": "emotion",
+    "use_gaussian": true,
+    "use_gen": false,
+    "warmup_gen": 40,
+    "deceive_scale": false,
+    "balance_weight": false,
+    "imbalance_ratio": 1.0,
+    "dialogue_level": true,
+    "radius_strategy": "fixed",
+    "scale_factor": 1.0,
+    "tau": 1.0,
+    "alpha": 1.0,
+    "seed": 42,
+    "num_workers": 4,
+    "pin_memory": true,
+    "backbone": "rnn",
+    "D_g": 150,
+    "D_p": 150
+  }
+}

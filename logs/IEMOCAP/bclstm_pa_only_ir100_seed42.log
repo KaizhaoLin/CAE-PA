@@ -1,0 +1,164 @@
+Namespace(no_cuda=False, lr=0.0001, l2=1e-05, dropout=0.5, batch_size=64, epochs=100, attention=True, path='data/IEMOCAP_features/IEMOCAP_features_raw.pkl', use_gaussian=True, use_gen=True, warmup_gen=60, deceive_scale=False, balance_weight=False, radius_strategy='fixed', save_name='logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt', scale_factor=1.0, tau=0.6, alpha=0.05, imbalance_ratio=100.0, seed=42, num_workers=4, pin_memory=True, cuda=True)
+WARNING: Imbalance Ratio > 1.0 requested, but subsampling is currently DISABLED for Dialogue-Level loading to preserve context.
+Initializing Datasets...
+Loading IEMOCAP train data from data/IEMOCAP_features/IEMOCAP_features_raw.pkl...
+Loading IEMOCAP valid data from data/IEMOCAP_features/IEMOCAP_features_raw.pkl...
+Loading IEMOCAP test data from data/IEMOCAP_features/IEMOCAP_features_raw.pkl...
+Applying Sampling Mask for IR=100.0...
+  Class 0: Original 1151 -> Kept 1151
+  Class 3: Original 1059 -> Kept 247
+  Class 2: Original 856 -> Kept 53
+  Class 1: Original 734 -> Kept 11
+Sampling mask applied.
+Detected Feature Dimension D_m: 712
+Detected Number of Classes: 4 (Max Label: 3)
+Computing class counts from active samples...
+Class counts (Active): tensor([1151.,   11.,   53.,  247.])
+Class Weights (Original Raw): tensor([0.0325, 3.1225, 0.6939, 0.1511], device='cuda:0')
+>> Strategy: Raw Scale (Using Raw Counts for Radius)
+>> Strategy: High/Raw Weights (Using Raw Counts for Loss)
+Final Class Weights Used: tensor([0.0325, 3.1225, 0.6939, 0.1511], device='cuda:0')
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 3.53)
+Epoch 1 | Tr L: 1.3915 Tr F1: 0.28 | Val L: 1.3150 Val F1: 3.53 | Te L: 1.3449 Te F1: 3.30 | Peak Mem: 995.11MB | Time: 1.96
+Epoch 2 | Tr L: 1.3759 Tr F1: 0.68 | Val L: 1.3046 Val F1: 3.53 | Te L: 1.3437 Te F1: 3.30 | Peak Mem: 1425.70MB | Time: 1.00
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 16.86)
+Epoch 3 | Tr L: 1.3758 Tr F1: 0.58 | Val L: 1.2958 Val F1: 16.86 | Te L: 1.3432 Te F1: 3.30 | Peak Mem: 1297.13MB | Time: 1.15
+Epoch 4 | Tr L: 1.3557 Tr F1: 1.33 | Val L: 1.2859 Val F1: 16.86 | Te L: 1.3417 Te F1: 3.30 | Peak Mem: 1425.00MB | Time: 1.56
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 19.42)
+Epoch 5 | Tr L: 1.3439 Tr F1: 2.57 | Val L: 1.2756 Val F1: 19.42 | Te L: 1.3400 Te F1: 3.30 | Peak Mem: 1298.63MB | Time: 1.52
+Epoch 6 | Tr L: 1.3331 Tr F1: 5.34 | Val L: 1.2648 Val F1: 19.42 | Te L: 1.3380 Te F1: 3.30 | Peak Mem: 1425.01MB | Time: 1.01
+Epoch 7 | Tr L: 1.3147 Tr F1: 7.11 | Val L: 1.2539 Val F1: 19.42 | Te L: 1.3362 Te F1: 3.30 | Peak Mem: 1425.03MB | Time: 1.43
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 44.17)
+Epoch 8 | Tr L: 1.3116 Tr F1: 9.40 | Val L: 1.2425 Val F1: 44.17 | Te L: 1.3340 Te F1: 4.40 | Peak Mem: 1424.97MB | Time: 1.00
+Epoch 9 | Tr L: 1.3049 Tr F1: 15.12 | Val L: 1.2306 Val F1: 43.49 | Te L: 1.3318 Te F1: 8.31 | Peak Mem: 1425.02MB | Time: 1.38
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 49.15)
+Epoch 10 | Tr L: 1.2975 Tr F1: 15.97 | Val L: 1.2167 Val F1: 49.15 | Te L: 1.3286 Te F1: 11.95 | Peak Mem: 1425.04MB | Time: 1.19
+Epoch 11 | Tr L: 1.2756 Tr F1: 21.81 | Val L: 1.2026 Val F1: 49.15 | Te L: 1.3255 Te F1: 11.95 | Peak Mem: 1425.05MB | Time: 1.16
+Epoch 12 | Tr L: 1.2755 Tr F1: 23.62 | Val L: 1.1879 Val F1: 49.15 | Te L: 1.3219 Te F1: 25.02 | Peak Mem: 1297.10MB | Time: 1.67
+Epoch 13 | Tr L: 1.2576 Tr F1: 28.88 | Val L: 1.1726 Val F1: 49.15 | Te L: 1.3182 Te F1: 29.72 | Peak Mem: 1173.34MB | Time: 1.62
+Epoch 14 | Tr L: 1.2479 Tr F1: 29.15 | Val L: 1.1560 Val F1: 49.15 | Te L: 1.3136 Te F1: 32.12 | Peak Mem: 1173.31MB | Time: 1.01
+Epoch 15 | Tr L: 1.2344 Tr F1: 30.50 | Val L: 1.1387 Val F1: 49.15 | Te L: 1.3086 Te F1: 35.68 | Peak Mem: 1425.00MB | Time: 0.97
+Epoch 16 | Tr L: 1.2187 Tr F1: 38.21 | Val L: 1.1201 Val F1: 49.15 | Te L: 1.3029 Te F1: 38.05 | Peak Mem: 1425.01MB | Time: 1.62
+Epoch 17 | Tr L: 1.2125 Tr F1: 39.58 | Val L: 1.1002 Val F1: 49.15 | Te L: 1.2971 Te F1: 40.14 | Peak Mem: 1424.99MB | Time: 1.34
+Epoch 18 | Tr L: 1.1982 Tr F1: 39.58 | Val L: 1.0778 Val F1: 49.15 | Te L: 1.2902 Te F1: 44.29 | Peak Mem: 1297.13MB | Time: 1.37
+Epoch 19 | Tr L: 1.1732 Tr F1: 42.60 | Val L: 1.0530 Val F1: 49.15 | Te L: 1.2817 Te F1: 44.40 | Peak Mem: 1173.30MB | Time: 1.61
+Epoch 20 | Tr L: 1.1695 Tr F1: 44.22 | Val L: 1.0265 Val F1: 49.15 | Te L: 1.2722 Te F1: 48.23 | Peak Mem: 1425.02MB | Time: 1.37
+Epoch 21 | Tr L: 1.1411 Tr F1: 48.16 | Val L: 1.0005 Val F1: 49.15 | Te L: 1.2629 Te F1: 49.30 | Peak Mem: 1425.00MB | Time: 0.91
+Epoch 22 | Tr L: 1.1054 Tr F1: 48.96 | Val L: 0.9730 Val F1: 49.15 | Te L: 1.2527 Te F1: 50.94 | Peak Mem: 1297.12MB | Time: 0.98
+Epoch 23 | Tr L: 1.1069 Tr F1: 49.23 | Val L: 0.9433 Val F1: 49.15 | Te L: 1.2407 Te F1: 59.69 | Peak Mem: 1424.99MB | Time: 0.95
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 56.41)
+Epoch 24 | Tr L: 1.0825 Tr F1: 51.72 | Val L: 0.9138 Val F1: 56.41 | Te L: 1.2289 Te F1: 63.71 | Peak Mem: 1173.32MB | Time: 0.91
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 59.16)
+Epoch 25 | Tr L: 1.0667 Tr F1: 51.38 | Val L: 0.8832 Val F1: 59.16 | Te L: 1.2160 Te F1: 63.84 | Peak Mem: 1297.12MB | Time: 0.98
+Epoch 26 | Tr L: 1.0468 Tr F1: 52.74 | Val L: 0.8525 Val F1: 58.96 | Te L: 1.2019 Te F1: 64.05 | Peak Mem: 1173.27MB | Time: 0.92
+Epoch 27 | Tr L: 0.9968 Tr F1: 54.12 | Val L: 0.8219 Val F1: 58.96 | Te L: 1.1878 Te F1: 67.10 | Peak Mem: 1425.05MB | Time: 1.00
+Epoch 28 | Tr L: 0.9982 Tr F1: 56.77 | Val L: 0.7919 Val F1: 58.96 | Te L: 1.1742 Te F1: 67.75 | Peak Mem: 1298.60MB | Time: 0.93
+Epoch 29 | Tr L: 0.9675 Tr F1: 56.39 | Val L: 0.7618 Val F1: 58.96 | Te L: 1.1601 Te F1: 67.75 | Peak Mem: 1297.13MB | Time: 0.95
+Epoch 30 | Tr L: 0.9337 Tr F1: 57.16 | Val L: 0.7317 Val F1: 58.96 | Te L: 1.1464 Te F1: 70.19 | Peak Mem: 1425.02MB | Time: 0.95
+Epoch 31 | Tr L: 0.9166 Tr F1: 58.03 | Val L: 0.7014 Val F1: 58.96 | Te L: 1.1317 Te F1: 74.13 | Peak Mem: 1425.41MB | Time: 0.97
+Epoch 32 | Tr L: 0.9122 Tr F1: 57.80 | Val L: 0.6732 Val F1: 58.96 | Te L: 1.1185 Te F1: 74.20 | Peak Mem: 1298.61MB | Time: 0.94
+Epoch 33 | Tr L: 0.8394 Tr F1: 58.00 | Val L: 0.6452 Val F1: 58.96 | Te L: 1.1050 Te F1: 74.34 | Peak Mem: 1425.01MB | Time: 0.98
+Epoch 34 | Tr L: 0.8622 Tr F1: 59.45 | Val L: 0.6179 Val F1: 58.96 | Te L: 1.0917 Te F1: 74.33 | Peak Mem: 1425.01MB | Time: 0.98
+Epoch 35 | Tr L: 0.8017 Tr F1: 61.26 | Val L: 0.5928 Val F1: 59.10 | Te L: 1.0795 Te F1: 74.43 | Peak Mem: 1123.48MB | Time: 0.96
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 60.06)
+Epoch 36 | Tr L: 0.7924 Tr F1: 61.92 | Val L: 0.5695 Val F1: 60.06 | Te L: 1.0683 Te F1: 74.38 | Peak Mem: 1424.98MB | Time: 0.99
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 60.39)
+Epoch 37 | Tr L: 0.7694 Tr F1: 61.10 | Val L: 0.5495 Val F1: 60.39 | Te L: 1.0602 Te F1: 74.19 | Peak Mem: 1425.01MB | Time: 1.01
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 60.88)
+Epoch 38 | Tr L: 0.7604 Tr F1: 65.26 | Val L: 0.5309 Val F1: 60.88 | Te L: 1.0525 Te F1: 74.28 | Peak Mem: 1297.12MB | Time: 0.97
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 61.05)
+Epoch 39 | Tr L: 0.7289 Tr F1: 65.23 | Val L: 0.5148 Val F1: 61.05 | Te L: 1.0471 Te F1: 74.28 | Peak Mem: 1297.10MB | Time: 0.95
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 66.38)
+Epoch 40 | Tr L: 0.7057 Tr F1: 64.54 | Val L: 0.5018 Val F1: 66.38 | Te L: 1.0447 Te F1: 74.37 | Peak Mem: 1173.30MB | Time: 0.98
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 68.19)
+Epoch 41 | Tr L: 0.6793 Tr F1: 67.23 | Val L: 0.4909 Val F1: 68.19 | Te L: 1.0448 Te F1: 74.78 | Peak Mem: 1425.01MB | Time: 0.97
+Epoch 42 | Tr L: 0.6596 Tr F1: 68.09 | Val L: 0.4844 Val F1: 67.68 | Te L: 1.0514 Te F1: 74.90 | Peak Mem: 1298.58MB | Time: 1.00
+Epoch 43 | Tr L: 0.6425 Tr F1: 68.36 | Val L: 0.4794 Val F1: 67.35 | Te L: 1.0608 Te F1: 75.24 | Peak Mem: 1173.33MB | Time: 1.04
+Epoch 44 | Tr L: 0.6197 Tr F1: 69.09 | Val L: 0.4765 Val F1: 67.52 | Te L: 1.0740 Te F1: 75.39 | Peak Mem: 1424.99MB | Time: 0.97
+Epoch 45 | Tr L: 0.6276 Tr F1: 69.35 | Val L: 0.4743 Val F1: 67.66 | Te L: 1.0872 Te F1: 75.67 | Peak Mem: 1425.00MB | Time: 1.01
+Epoch 46 | Tr L: 0.6048 Tr F1: 70.50 | Val L: 0.4748 Val F1: 67.64 | Te L: 1.1044 Te F1: 75.50 | Peak Mem: 1425.01MB | Time: 1.00
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 69.00)
+Epoch 47 | Tr L: 0.5685 Tr F1: 71.34 | Val L: 0.4764 Val F1: 69.00 | Te L: 1.1234 Te F1: 75.70 | Peak Mem: 1424.98MB | Time: 1.03
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 71.22)
+Epoch 48 | Tr L: 0.5956 Tr F1: 72.49 | Val L: 0.4776 Val F1: 71.22 | Te L: 1.1405 Te F1: 75.67 | Peak Mem: 1425.02MB | Time: 0.93
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 72.47)
+Epoch 49 | Tr L: 0.5579 Tr F1: 72.73 | Val L: 0.4768 Val F1: 72.47 | Te L: 1.1538 Te F1: 75.86 | Peak Mem: 1297.14MB | Time: 1.04
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 73.14)
+Epoch 50 | Tr L: 0.5485 Tr F1: 72.56 | Val L: 0.4777 Val F1: 73.14 | Te L: 1.1705 Te F1: 75.65 | Peak Mem: 1123.10MB | Time: 1.03
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 73.56)
+Epoch 51 | Tr L: 0.5434 Tr F1: 73.77 | Val L: 0.4775 Val F1: 73.56 | Te L: 1.1855 Te F1: 75.74 | Peak Mem: 1425.01MB | Time: 1.02
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 74.30)
+Epoch 52 | Tr L: 0.5277 Tr F1: 73.19 | Val L: 0.4773 Val F1: 74.30 | Te L: 1.1999 Te F1: 75.77 | Peak Mem: 1425.01MB | Time: 0.96
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 74.53)
+Epoch 53 | Tr L: 0.5369 Tr F1: 72.97 | Val L: 0.4764 Val F1: 74.53 | Te L: 1.2139 Te F1: 75.28 | Peak Mem: 1425.45MB | Time: 0.98
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 74.86)
+Epoch 54 | Tr L: 0.5277 Tr F1: 73.61 | Val L: 0.4749 Val F1: 74.86 | Te L: 1.2248 Te F1: 75.16 | Peak Mem: 1425.46MB | Time: 1.50
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 75.28)
+Epoch 55 | Tr L: 0.5082 Tr F1: 73.14 | Val L: 0.4762 Val F1: 75.28 | Te L: 1.2407 Te F1: 74.97 | Peak Mem: 1425.04MB | Time: 1.61
+Epoch 56 | Tr L: 0.4872 Tr F1: 73.77 | Val L: 0.4821 Val F1: 75.16 | Te L: 1.2688 Te F1: 74.10 | Peak Mem: 1425.00MB | Time: 1.23
+Epoch 57 | Tr L: 0.4697 Tr F1: 75.17 | Val L: 0.4876 Val F1: 75.16 | Te L: 1.2959 Te F1: 74.08 | Peak Mem: 1425.02MB | Time: 0.97
+Epoch 58 | Tr L: 0.4679 Tr F1: 74.65 | Val L: 0.4945 Val F1: 75.00 | Te L: 1.3276 Te F1: 73.61 | Peak Mem: 1298.61MB | Time: 0.96
+Epoch 59 | Tr L: 0.4668 Tr F1: 75.15 | Val L: 0.5003 Val F1: 74.83 | Te L: 1.3532 Te F1: 73.49 | Peak Mem: 1173.29MB | Time: 0.96
+Epoch 60 | Tr L: 0.4633 Tr F1: 75.64 | Val L: 0.5003 Val F1: 74.87 | Te L: 1.3622 Te F1: 73.55 | Peak Mem: 1173.32MB | Time: 0.98
+Epoch 61 | Tr L: 0.3803 Tr F1: 78.43 | Val L: 0.4940 Val F1: 75.22 | Te L: 1.3519 Te F1: 73.65 | Peak Mem: 1422.96MB | Time: 1.09
+Epoch 62 | Tr L: 0.3868 Tr F1: 77.84 | Val L: 0.4891 Val F1: 75.22 | Te L: 1.3433 Te F1: 73.86 | Peak Mem: 1291.44MB | Time: 1.04
+Epoch 63 | Tr L: 0.3781 Tr F1: 78.26 | Val L: 0.4861 Val F1: 75.22 | Te L: 1.3387 Te F1: 73.92 | Peak Mem: 1422.84MB | Time: 0.99
+Epoch 64 | Tr L: 0.3836 Tr F1: 78.11 | Val L: 0.4852 Val F1: 75.22 | Te L: 1.3369 Te F1: 74.02 | Peak Mem: 1291.42MB | Time: 1.02
+Epoch 65 | Tr L: 0.3736 Tr F1: 78.48 | Val L: 0.4855 Val F1: 75.06 | Te L: 1.3398 Te F1: 74.02 | Peak Mem: 1291.57MB | Time: 0.99
+Epoch 66 | Tr L: 0.3635 Tr F1: 79.46 | Val L: 0.4866 Val F1: 75.20 | Te L: 1.3453 Te F1: 73.92 | Peak Mem: 1291.45MB | Time: 1.04
+Epoch 67 | Tr L: 0.3583 Tr F1: 78.80 | Val L: 0.4893 Val F1: 75.20 | Te L: 1.3570 Te F1: 74.06 | Peak Mem: 1422.79MB | Time: 0.98
+Epoch 68 | Tr L: 0.3650 Tr F1: 79.63 | Val L: 0.4918 Val F1: 75.20 | Te L: 1.3684 Te F1: 73.85 | Peak Mem: 1422.71MB | Time: 1.09
+Epoch 69 | Tr L: 0.3641 Tr F1: 79.73 | Val L: 0.4942 Val F1: 75.20 | Te L: 1.3801 Te F1: 73.47 | Peak Mem: 1122.86MB | Time: 0.95
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 75.38)
+Epoch 70 | Tr L: 0.3650 Tr F1: 78.75 | Val L: 0.4973 Val F1: 75.38 | Te L: 1.3963 Te F1: 73.36 | Peak Mem: 1422.90MB | Time: 1.01
+Epoch 71 | Tr L: 0.3637 Tr F1: 80.08 | Val L: 0.5007 Val F1: 75.38 | Te L: 1.4108 Te F1: 73.37 | Peak Mem: 1422.82MB | Time: 1.01
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 75.55)
+Epoch 72 | Tr L: 0.3545 Tr F1: 80.11 | Val L: 0.5037 Val F1: 75.55 | Te L: 1.4248 Te F1: 73.07 | Peak Mem: 1422.94MB | Time: 1.04
+  >> Saved Best Model to logs/IEMOCAP/bclstm_pa_only_ir100_seed42.pt (Val F1: 75.96)
+Epoch 73 | Tr L: 0.3572 Tr F1: 79.43 | Val L: 0.5057 Val F1: 75.96 | Te L: 1.4359 Te F1: 73.22 | Peak Mem: 1122.58MB | Time: 1.59
+Epoch 74 | Tr L: 0.3431 Tr F1: 79.78 | Val L: 0.5069 Val F1: 75.96 | Te L: 1.4439 Te F1: 73.05 | Peak Mem: 1292.47MB | Time: 1.58
+Epoch 75 | Tr L: 0.3490 Tr F1: 80.54 | Val L: 0.5078 Val F1: 75.80 | Te L: 1.4520 Te F1: 73.05 | Peak Mem: 1422.89MB | Time: 1.31
+Epoch 76 | Tr L: 0.3487 Tr F1: 81.04 | Val L: 0.5089 Val F1: 75.46 | Te L: 1.4626 Te F1: 72.74 | Peak Mem: 1422.55MB | Time: 1.12
+Epoch 77 | Tr L: 0.3446 Tr F1: 81.21 | Val L: 0.5100 Val F1: 75.46 | Te L: 1.4727 Te F1: 72.43 | Peak Mem: 1422.88MB | Time: 1.00
+Epoch 78 | Tr L: 0.3382 Tr F1: 80.94 | Val L: 0.5110 Val F1: 75.29 | Te L: 1.4828 Te F1: 71.99 | Peak Mem: 1422.88MB | Time: 0.99
+Epoch 79 | Tr L: 0.3362 Tr F1: 80.31 | Val L: 0.5128 Val F1: 75.29 | Te L: 1.4958 Te F1: 71.96 | Peak Mem: 1170.25MB | Time: 1.01
+Epoch 80 | Tr L: 0.3401 Tr F1: 82.04 | Val L: 0.5149 Val F1: 75.29 | Te L: 1.5037 Te F1: 71.82 | Peak Mem: 1422.86MB | Time: 1.08
+Epoch 81 | Tr L: 0.3463 Tr F1: 80.07 | Val L: 0.5164 Val F1: 75.46 | Te L: 1.5090 Te F1: 71.89 | Peak Mem: 1123.18MB | Time: 1.00
+Epoch 82 | Tr L: 0.3372 Tr F1: 81.06 | Val L: 0.5141 Val F1: 75.46 | Te L: 1.5016 Te F1: 71.92 | Peak Mem: 1170.28MB | Time: 1.27
+Epoch 83 | Tr L: 0.3367 Tr F1: 81.00 | Val L: 0.5116 Val F1: 75.46 | Te L: 1.4910 Te F1: 72.42 | Peak Mem: 1170.21MB | Time: 1.38
+Epoch 84 | Tr L: 0.3325 Tr F1: 81.67 | Val L: 0.5102 Val F1: 75.46 | Te L: 1.4854 Te F1: 72.43 | Peak Mem: 1422.87MB | Time: 1.42
+Epoch 85 | Tr L: 0.3234 Tr F1: 81.86 | Val L: 0.5106 Val F1: 75.29 | Te L: 1.4854 Te F1: 72.38 | Peak Mem: 1293.05MB | Time: 0.97
+Epoch 86 | Tr L: 0.3310 Tr F1: 81.16 | Val L: 0.5122 Val F1: 75.29 | Te L: 1.4881 Te F1: 72.29 | Peak Mem: 1422.96MB | Time: 1.68
+Epoch 87 | Tr L: 0.3232 Tr F1: 81.84 | Val L: 0.5149 Val F1: 75.29 | Te L: 1.4928 Te F1: 72.40 | Peak Mem: 1123.50MB | Time: 1.50
+Epoch 88 | Tr L: 0.3273 Tr F1: 82.00 | Val L: 0.5174 Val F1: 75.29 | Te L: 1.4988 Te F1: 72.29 | Peak Mem: 1422.90MB | Time: 1.76
+Epoch 89 | Tr L: 0.3249 Tr F1: 81.17 | Val L: 0.5199 Val F1: 75.29 | Te L: 1.5074 Te F1: 72.43 | Peak Mem: 1422.87MB | Time: 1.04
+Epoch 90 | Tr L: 0.3207 Tr F1: 81.70 | Val L: 0.5226 Val F1: 75.12 | Te L: 1.5201 Te F1: 72.20 | Peak Mem: 1422.86MB | Time: 1.03
+Epoch 91 | Tr L: 0.3165 Tr F1: 82.43 | Val L: 0.5226 Val F1: 75.12 | Te L: 1.5267 Te F1: 71.95 | Peak Mem: 1170.29MB | Time: 1.01
+Epoch 92 | Tr L: 0.3169 Tr F1: 81.81 | Val L: 0.5215 Val F1: 75.12 | Te L: 1.5310 Te F1: 71.93 | Peak Mem: 1422.93MB | Time: 1.04
+Epoch 93 | Tr L: 0.3139 Tr F1: 82.33 | Val L: 0.5197 Val F1: 75.12 | Te L: 1.5320 Te F1: 71.82 | Peak Mem: 1422.82MB | Time: 0.99
+Epoch 94 | Tr L: 0.3213 Tr F1: 81.31 | Val L: 0.5179 Val F1: 75.63 | Te L: 1.5319 Te F1: 71.71 | Peak Mem: 1291.50MB | Time: 1.01
+Epoch 95 | Tr L: 0.3175 Tr F1: 82.33 | Val L: 0.5157 Val F1: 75.80 | Te L: 1.5292 Te F1: 71.60 | Peak Mem: 1291.48MB | Time: 1.01
+Epoch 96 | Tr L: 0.3116 Tr F1: 81.73 | Val L: 0.5159 Val F1: 75.80 | Te L: 1.5351 Te F1: 71.46 | Peak Mem: 1170.26MB | Time: 1.05
+Epoch 97 | Tr L: 0.3102 Tr F1: 82.02 | Val L: 0.5179 Val F1: 75.80 | Te L: 1.5473 Te F1: 71.21 | Peak Mem: 1291.45MB | Time: 1.01
+Epoch 98 | Tr L: 0.3081 Tr F1: 82.50 | Val L: 0.5208 Val F1: 75.82 | Te L: 1.5628 Te F1: 70.83 | Peak Mem: 1422.88MB | Time: 1.10
+Epoch 99 | Tr L: 0.3015 Tr F1: 82.92 | Val L: 0.5251 Val F1: 75.82 | Te L: 1.5804 Te F1: 70.65 | Peak Mem: 1422.79MB | Time: 1.03
+Epoch 100 | Tr L: 0.3073 Tr F1: 83.35 | Val L: 0.5296 Val F1: 75.88 | Te L: 1.5972 Te F1: 70.07 | Peak Mem: 1422.81MB | Time: 1.03
+--------------------------------------------------
+Final Test Performance (Best Val F1: 75.96):
+Loss 1.4359 F1-score 73.22
+Average Peak Mem: 1336.93MB | Average Epoch Time: 1.13s
+              precision    recall  f1-score   support
+
+     Neutral     0.6649    0.6562    0.6606       384
+         Sad     0.8537    0.4286    0.5707       245
+       Angry     0.5368    0.8588    0.6606       170
+       Happy     0.8868    0.9368    0.9111       443
+
+    accuracy                         0.7391      1242
+   macro avg     0.7355    0.7201    0.7007      1242
+weighted avg     0.7637    0.7391    0.7322      1242
+
+[[252  15  69  48]
+ [ 80 105  55   5]
+ [ 24   0 146   0]
+ [ 23   3   2 415]]

@@ -1,0 +1,7 @@
+# Optional: only needed to prepare MELD features from the original download.
+-r requirements.txt
+transformers==5.0.0
+tokenizers==0.22.2
+huggingface-hub==1.3.4
+safetensors==0.7.0
+tqdm==4.67.1

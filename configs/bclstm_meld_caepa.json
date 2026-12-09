@@ -1,0 +1,29 @@
+{
+  "driver": "bclstm_meld",
+  "dataset": "meld",
+  "args": {
+    "no_cuda": false,
+    "lr": 0.0001,
+    "l2": 1e-05,
+    "dropout": 0.25,
+    "batch_size": 128,
+    "epochs": 100,
+    "attention": true,
+    "tensorboard": false,
+    "classify": "emotion",
+    "use_gaussian": true,
+    "use_gen": true,
+    "warmup_gen": 10,
+    "deceive_scale": true,
+    "balance_weight": false,
+    "imbalance_ratio": 1.0,
+    "dialogue_level": false,
+    "radius_strategy": "inverse",
+    "scale_factor": 0.5,
+    "tau": 0.6,
+    "alpha": 0.05,
+    "seed": 42,
+    "num_workers": 4,
+    "pin_memory": true
+  }
+}

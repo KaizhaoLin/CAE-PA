@@ -1,0 +1,158 @@
+Namespace(no_cuda=False, lr=0.0001, l2=1e-05, dropout=0.25, batch_size=128, epochs=100, attention=True, tensorboard=False, classify='emotion', path='data/MELD_features', embed_path=None, use_gaussian=True, use_gen=False, warmup_gen=10, deceive_scale=False, balance_weight=False, imbalance_ratio=1.0, save_name='logs/MELD/bclstm_fixed_seed42.pt', dialogue_level=False, radius_strategy='fixed', scale_factor=0.5, tau=0.6, alpha=0.05, seed=42, num_workers=4, pin_memory=True)
+Running on GPU
+Dataset Class: AlignedMELDDataset
+Loading MELD train data from data/MELD_features...
+IR=1.0: Using full dataset.
+Loading MELD dev data from data/MELD_features...
+Loading MELD test data from data/MELD_features...
+Determining input dimension D_m...
+Detected Feature Dimension D_m: 2848
+Computing class counts...
+Class counts (Active): tensor([4709., 1205.,  268.,  684., 1743.,  271., 1108.])
+Class Weights (Original Raw): tensor([0.1307, 0.5105, 2.2886, 0.8987, 0.3530, 2.2634, 0.5551],
+       device='cuda:0')
+>> Strategy: Raw Scale (Using Raw Counts for Radius)
+>> Strategy: High/Raw Weights (Using Raw Counts for Loss)
+Final Class Weights Used: tensor([0.1307, 0.5105, 2.2886, 0.8987, 0.3530, 2.2634, 0.5551],
+       device='cuda:0')
+DEBUG: Feature Mean=0.0157, Std=0.2248, Max=11.6029, Min=-6.7705
+DEBUG: Feature Mean=0.0156, Std=0.2248, Max=11.3914, Min=-6.4030
+DEBUG: Feature Mean=0.0158, Std=0.2257, Max=11.7851, Min=-6.5611
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 26.91)
+epoch 1 train_loss 1.9449000358581543 train_acc 41.11 train_fscore 31.68 valid_loss 1.9300999641418457 valid_acc 43.14 val_fscore 26.91 test_loss 1.9234000444412231 test_acc 48.54 test_fscore 32.31 Peak Mem 164.3MB time 3.37
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 29.26)
+epoch 2 train_loss 1.930400013923645 train_acc 30.22 train_fscore 31.78 valid_loss 1.8880000114440918 valid_acc 34.84 val_fscore 29.26 test_loss 1.8794000148773193 test_acc 33.95 test_fscore 30.46 Peak Mem 213.75MB time 2.6
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 34.02)
+epoch 3 train_loss 1.856600046157837 train_acc 31.86 train_fscore 30.87 valid_loss 1.791100025177002 valid_acc 34.21 val_fscore 34.02 test_loss 1.754699945449829 test_acc 34.06 test_fscore 35.38 Peak Mem 213.75MB time 2.63
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 40.54)
+epoch 4 train_loss 1.7624000310897827 train_acc 40.7 train_fscore 43.02 valid_loss 1.6734000444412231 valid_acc 39.89 val_fscore 40.54 test_loss 1.6376999616622925 test_acc 40.77 test_fscore 42.4 Peak Mem 213.75MB time 1.81
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 46.13)
+epoch 5 train_loss 1.684399962425232 train_acc 44.9 train_fscore 47.93 valid_loss 1.586400032043457 valid_acc 43.59 val_fscore 46.13 test_loss 1.5484999418258667 test_acc 43.98 test_fscore 47.56 Peak Mem 213.75MB time 1.78
+epoch 6 train_loss 1.6246999502182007 train_acc 47.25 train_fscore 50.35 valid_loss 1.6275999546051025 valid_acc 40.7 val_fscore 45.44 test_loss 1.6181000471115112 test_acc 40.0 test_fscore 45.72 Peak Mem 213.75MB time 2.74
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 51.61)
+epoch 7 train_loss 1.5836999416351318 train_acc 48.24 train_fscore 51.69 valid_loss 1.4462000131607056 valid_acc 51.26 val_fscore 51.61 test_loss 1.3530000448226929 test_acc 54.14 test_fscore 55.06 Peak Mem 263.2MB time 3.21
+epoch 8 train_loss 1.5463999509811401 train_acc 49.43 train_fscore 52.52 valid_loss 1.5267000198364258 valid_acc 44.77 val_fscore 47.11 test_loss 1.4982999563217163 test_acc 46.13 test_fscore 49.42 Peak Mem 213.75MB time 2.35
+epoch 9 train_loss 1.5119999647140503 train_acc 50.6 train_fscore 53.59 valid_loss 1.5134999752044678 valid_acc 43.86 val_fscore 48.08 test_loss 1.4550000429153442 test_acc 46.93 test_fscore 51.33 Peak Mem 263.2MB time 2.4
+epoch 10 train_loss 1.4896999597549438 train_acc 49.87 train_fscore 53.33 valid_loss 1.4416999816894531 valid_acc 48.65 val_fscore 49.77 test_loss 1.3819999694824219 test_acc 50.57 test_fscore 52.44 Peak Mem 263.2MB time 2.33
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 52.37)
+epoch 11 train_loss 1.4620000123977661 train_acc 50.45 train_fscore 53.58 valid_loss 1.4250999689102173 valid_acc 50.81 val_fscore 52.37 test_loss 1.3884999752044678 test_acc 49.81 test_fscore 52.3 Peak Mem 263.2MB time 2.51
+epoch 12 train_loss 1.4443000555038452 train_acc 50.76 train_fscore 53.99 valid_loss 1.4235999584197998 valid_acc 48.83 val_fscore 51.28 test_loss 1.395400047302246 test_acc 49.62 test_fscore 52.88 Peak Mem 213.75MB time 2.58
+epoch 13 train_loss 1.4170000553131104 train_acc 51.45 train_fscore 54.52 valid_loss 1.4189000129699707 valid_acc 49.19 val_fscore 51.45 test_loss 1.3792999982833862 test_acc 50.15 test_fscore 53.12 Peak Mem 263.2MB time 2.47
+epoch 14 train_loss 1.3896000385284424 train_acc 52.1 train_fscore 55.13 valid_loss 1.4014999866485596 valid_acc 48.38 val_fscore 50.91 test_loss 1.3489999771118164 test_acc 51.46 test_fscore 54.54 Peak Mem 263.2MB time 2.55
+epoch 15 train_loss 1.3782999515533447 train_acc 52.96 train_fscore 55.96 valid_loss 1.4630000591278076 valid_acc 45.85 val_fscore 48.19 test_loss 1.4348000288009644 test_acc 47.66 test_fscore 50.7 Peak Mem 263.2MB time 2.25
+epoch 16 train_loss 1.3593000173568726 train_acc 52.93 train_fscore 55.87 valid_loss 1.4289000034332275 valid_acc 47.38 val_fscore 50.13 test_loss 1.3818999528884888 test_acc 50.23 test_fscore 53.4 Peak Mem 263.2MB time 2.61
+epoch 17 train_loss 1.3424999713897705 train_acc 52.79 train_fscore 55.7 valid_loss 1.4286999702453613 valid_acc 47.92 val_fscore 50.28 test_loss 1.3882999420166016 test_acc 49.04 test_fscore 52.36 Peak Mem 263.2MB time 2.57
+epoch 18 train_loss 1.3135000467300415 train_acc 54.12 train_fscore 56.9 valid_loss 1.4752000570297241 valid_acc 44.4 val_fscore 48.44 test_loss 1.469099998474121 test_acc 45.13 test_fscore 50.66 Peak Mem 263.2MB time 2.22
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 52.70)
+epoch 19 train_loss 1.3111000061035156 train_acc 53.57 train_fscore 56.35 valid_loss 1.3871999979019165 valid_acc 50.81 val_fscore 52.7 test_loss 1.3193999528884888 test_acc 52.87 test_fscore 55.49 Peak Mem 263.2MB time 2.58
+epoch 20 train_loss 1.295799970626831 train_acc 54.41 train_fscore 57.37 valid_loss 1.4333000183105469 valid_acc 48.1 val_fscore 50.16 test_loss 1.3791999816894531 test_acc 50.46 test_fscore 53.28 Peak Mem 213.75MB time 2.56
+epoch 21 train_loss 1.2832000255584717 train_acc 54.69 train_fscore 57.35 valid_loss 1.4607000350952148 valid_acc 45.94 val_fscore 48.99 test_loss 1.4354000091552734 test_acc 47.28 test_fscore 51.23 Peak Mem 263.2MB time 3.26
+epoch 22 train_loss 1.2553000450134277 train_acc 54.67 train_fscore 57.17 valid_loss 1.4213999509811401 valid_acc 49.28 val_fscore 51.62 test_loss 1.3882999420166016 test_acc 50.42 test_fscore 53.77 Peak Mem 263.2MB time 2.0
+epoch 23 train_loss 1.2539000511169434 train_acc 55.29 train_fscore 58.04 valid_loss 1.3839999437332153 valid_acc 50.36 val_fscore 52.45 test_loss 1.3193999528884888 test_acc 53.1 test_fscore 55.76 Peak Mem 263.2MB time 2.54
+epoch 24 train_loss 1.2329000234603882 train_acc 55.26 train_fscore 57.8 valid_loss 1.3883999586105347 valid_acc 49.73 val_fscore 52.13 test_loss 1.3478000164031982 test_acc 52.15 test_fscore 55.62 Peak Mem 263.2MB time 1.76
+epoch 25 train_loss 1.2214000225067139 train_acc 55.08 train_fscore 57.73 valid_loss 1.3777999877929688 valid_acc 50.63 val_fscore 52.69 test_loss 1.3140000104904175 test_acc 53.45 test_fscore 56.22 Peak Mem 263.2MB time 1.73
+epoch 26 train_loss 1.198199987411499 train_acc 56.11 train_fscore 58.64 valid_loss 1.3832999467849731 valid_acc 50.45 val_fscore 52.58 test_loss 1.3320000171661377 test_acc 52.18 test_fscore 55.28 Peak Mem 263.2MB time 2.57
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 54.06)
+epoch 27 train_loss 1.192199945449829 train_acc 56.24 train_fscore 58.67 valid_loss 1.3667999505996704 valid_acc 52.53 val_fscore 54.06 test_loss 1.2877999544143677 test_acc 55.02 test_fscore 57.41 Peak Mem 263.2MB time 2.62
+epoch 28 train_loss 1.1705000400543213 train_acc 56.88 train_fscore 59.23 valid_loss 1.3765000104904175 valid_acc 51.9 val_fscore 53.91 test_loss 1.305799961090088 test_acc 54.56 test_fscore 57.39 Peak Mem 213.75MB time 1.71
+epoch 29 train_loss 1.1588000059127808 train_acc 57.35 train_fscore 59.7 valid_loss 1.4278000593185425 valid_acc 48.1 val_fscore 51.29 test_loss 1.3873000144958496 test_acc 50.46 test_fscore 54.28 Peak Mem 263.2MB time 1.78
+epoch 30 train_loss 1.155400037765503 train_acc 57.4 train_fscore 59.75 valid_loss 1.3931000232696533 valid_acc 51.9 val_fscore 53.87 test_loss 1.3152999877929688 test_acc 53.14 test_fscore 55.78 Peak Mem 263.2MB time 1.7
+epoch 31 train_loss 1.1297999620437622 train_acc 57.0 train_fscore 59.36 valid_loss 1.4320000410079956 valid_acc 49.01 val_fscore 51.64 test_loss 1.378100037574768 test_acc 50.96 test_fscore 54.41 Peak Mem 263.2MB time 2.44
+epoch 32 train_loss 1.1262999773025513 train_acc 57.65 train_fscore 59.87 valid_loss 1.4002000093460083 valid_acc 52.17 val_fscore 54.04 test_loss 1.323099970817566 test_acc 53.64 test_fscore 56.67 Peak Mem 263.2MB time 2.58
+epoch 33 train_loss 1.110200047492981 train_acc 57.84 train_fscore 60.03 valid_loss 1.4075000286102295 valid_acc 52.44 val_fscore 53.85 test_loss 1.3137999773025513 test_acc 54.41 test_fscore 56.97 Peak Mem 263.2MB time 2.17
+epoch 34 train_loss 1.0860999822616577 train_acc 58.2 train_fscore 60.23 valid_loss 1.4390000104904175 valid_acc 51.35 val_fscore 53.08 test_loss 1.3449000120162964 test_acc 53.52 test_fscore 56.2 Peak Mem 263.2MB time 2.36
+epoch 35 train_loss 1.0835000276565552 train_acc 58.47 train_fscore 60.47 valid_loss 1.4471999406814575 valid_acc 50.09 val_fscore 52.55 test_loss 1.3837000131607056 test_acc 50.69 test_fscore 54.24 Peak Mem 263.2MB time 2.45
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 54.35)
+epoch 36 train_loss 1.0583000183105469 train_acc 58.74 train_fscore 60.65 valid_loss 1.426800012588501 valid_acc 52.35 val_fscore 54.35 test_loss 1.3316999673843384 test_acc 53.91 test_fscore 56.78 Peak Mem 263.2MB time 2.29
+epoch 37 train_loss 1.0454000234603882 train_acc 59.07 train_fscore 60.93 valid_loss 1.4283000230789185 valid_acc 51.26 val_fscore 53.54 test_loss 1.3355000019073486 test_acc 53.83 test_fscore 56.75 Peak Mem 213.75MB time 2.93
+epoch 38 train_loss 1.0317000150680542 train_acc 59.64 train_fscore 61.56 valid_loss 1.4399000406265259 valid_acc 52.35 val_fscore 54.0 test_loss 1.3295999765396118 test_acc 53.64 test_fscore 56.3 Peak Mem 263.2MB time 2.6
+epoch 39 train_loss 1.0317000150680542 train_acc 60.0 train_fscore 61.83 valid_loss 1.4500999450683594 valid_acc 52.17 val_fscore 54.13 test_loss 1.3407000303268433 test_acc 54.33 test_fscore 57.13 Peak Mem 263.2MB time 2.14
+epoch 40 train_loss 1.017799973487854 train_acc 60.03 train_fscore 61.8 valid_loss 1.4736000299453735 valid_acc 50.0 val_fscore 52.84 test_loss 1.3773000240325928 test_acc 51.65 test_fscore 55.31 Peak Mem 263.2MB time 2.01
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 55.16)
+epoch 41 train_loss 1.0077999830245972 train_acc 59.63 train_fscore 61.46 valid_loss 1.4524999856948853 valid_acc 53.97 val_fscore 55.16 test_loss 1.3221999406814575 test_acc 55.59 test_fscore 57.71 Peak Mem 263.2MB time 2.5
+epoch 42 train_loss 0.9854999780654907 train_acc 60.7 train_fscore 62.35 valid_loss 1.4982000589370728 valid_acc 50.27 val_fscore 52.77 test_loss 1.399999976158142 test_acc 50.92 test_fscore 54.48 Peak Mem 213.75MB time 2.36
+epoch 43 train_loss 0.9854000210762024 train_acc 60.49 train_fscore 62.19 valid_loss 1.4723999500274658 valid_acc 51.44 val_fscore 53.73 test_loss 1.371000051498413 test_acc 53.03 test_fscore 56.13 Peak Mem 263.2MB time 2.49
+epoch 44 train_loss 0.9643999934196472 train_acc 60.35 train_fscore 62.01 valid_loss 1.4809000492095947 valid_acc 52.98 val_fscore 54.37 test_loss 1.3410999774932861 test_acc 53.79 test_fscore 56.12 Peak Mem 263.2MB time 2.55
+epoch 45 train_loss 0.9562000036239624 train_acc 61.28 train_fscore 62.81 valid_loss 1.5148999691009521 valid_acc 50.9 val_fscore 53.26 test_loss 1.4020999670028687 test_acc 52.26 test_fscore 55.45 Peak Mem 263.2MB time 2.54
+epoch 46 train_loss 0.9395999908447266 train_acc 61.0 train_fscore 62.46 valid_loss 1.524899959564209 valid_acc 49.73 val_fscore 52.32 test_loss 1.4328999519348145 test_acc 50.84 test_fscore 54.33 Peak Mem 263.2MB time 2.45
+epoch 47 train_loss 0.9286999702453613 train_acc 61.46 train_fscore 62.95 valid_loss 1.4874999523162842 valid_acc 53.25 val_fscore 54.64 test_loss 1.343000054359436 test_acc 55.52 test_fscore 57.78 Peak Mem 263.2MB time 2.63
+epoch 48 train_loss 0.9240999817848206 train_acc 61.29 train_fscore 62.68 valid_loss 1.5264999866485596 valid_acc 51.53 val_fscore 54.06 test_loss 1.386299967765808 test_acc 52.99 test_fscore 56.09 Peak Mem 263.2MB time 2.48
+epoch 49 train_loss 0.9125999808311462 train_acc 61.71 train_fscore 63.05 valid_loss 1.5492000579833984 valid_acc 50.81 val_fscore 52.37 test_loss 1.410099983215332 test_acc 51.8 test_fscore 54.49 Peak Mem 263.2MB time 2.5
+epoch 50 train_loss 0.8931000232696533 train_acc 61.88 train_fscore 63.22 valid_loss 1.5707000494003296 valid_acc 50.27 val_fscore 52.29 test_loss 1.4401999711990356 test_acc 50.88 test_fscore 53.92 Peak Mem 263.2MB time 2.45
+epoch 51 train_loss 0.870199978351593 train_acc 63.12 train_fscore 64.28 valid_loss 1.594599962234497 valid_acc 50.72 val_fscore 53.62 test_loss 1.4413000345230103 test_acc 51.76 test_fscore 55.18 Peak Mem 263.2MB time 2.39
+epoch 52 train_loss 0.8715000152587891 train_acc 62.65 train_fscore 63.94 valid_loss 1.5743999481201172 valid_acc 51.26 val_fscore 53.22 test_loss 1.4182000160217285 test_acc 52.76 test_fscore 55.59 Peak Mem 263.2MB time 3.04
+epoch 53 train_loss 0.8439000248908997 train_acc 63.43 train_fscore 64.58 valid_loss 1.5906000137329102 valid_acc 53.79 val_fscore 55.05 test_loss 1.3801000118255615 test_acc 55.21 test_fscore 57.15 Peak Mem 263.2MB time 2.6
+epoch 54 train_loss 0.8495000004768372 train_acc 62.92 train_fscore 64.1 valid_loss 1.5742000341415405 valid_acc 53.16 val_fscore 54.94 test_loss 1.3831000328063965 test_acc 54.9 test_fscore 57.46 Peak Mem 263.2MB time 2.73
+epoch 55 train_loss 0.8242999911308289 train_acc 64.54 train_fscore 65.56 valid_loss 1.6486999988555908 valid_acc 50.9 val_fscore 52.58 test_loss 1.4486000537872314 test_acc 52.03 test_fscore 54.5 Peak Mem 263.2MB time 2.42
+epoch 56 train_loss 0.8113999962806702 train_acc 64.59 train_fscore 65.59 valid_loss 1.6051000356674194 valid_acc 53.16 val_fscore 54.44 test_loss 1.416700005531311 test_acc 54.02 test_fscore 56.46 Peak Mem 263.2MB time 2.58
+epoch 57 train_loss 0.801800012588501 train_acc 64.55 train_fscore 65.57 valid_loss 1.617400050163269 valid_acc 52.26 val_fscore 53.74 test_loss 1.4215999841690063 test_acc 54.37 test_fscore 56.74 Peak Mem 263.2MB time 2.52
+epoch 58 train_loss 0.7894999980926514 train_acc 64.97 train_fscore 65.94 valid_loss 1.6514999866485596 valid_acc 52.98 val_fscore 53.82 test_loss 1.4076999425888062 test_acc 54.87 test_fscore 56.69 Peak Mem 263.2MB time 2.59
+epoch 59 train_loss 0.7991999983787537 train_acc 64.74 train_fscore 65.73 valid_loss 1.6842999458312988 valid_acc 51.26 val_fscore 52.98 test_loss 1.470900058746338 test_acc 52.72 test_fscore 55.43 Peak Mem 263.2MB time 2.4
+epoch 60 train_loss 0.7684999704360962 train_acc 64.51 train_fscore 65.45 valid_loss 1.6656999588012695 valid_acc 53.16 val_fscore 54.78 test_loss 1.4709999561309814 test_acc 53.03 test_fscore 55.81 Peak Mem 263.2MB time 2.59
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 55.46)
+epoch 61 train_loss 0.7651000022888184 train_acc 66.0 train_fscore 66.86 valid_loss 1.6640000343322754 valid_acc 54.33 val_fscore 55.46 test_loss 1.424299955368042 test_acc 54.48 test_fscore 56.56 Peak Mem 263.2MB time 2.53
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 56.38)
+epoch 62 train_loss 0.7591000199317932 train_acc 65.05 train_fscore 66.0 valid_loss 1.670699954032898 valid_acc 55.78 val_fscore 56.38 test_loss 1.3796000480651855 test_acc 57.05 test_fscore 58.51 Peak Mem 213.75MB time 2.6
+epoch 63 train_loss 0.7371000051498413 train_acc 65.71 train_fscore 66.49 valid_loss 1.7315000295639038 valid_acc 54.69 val_fscore 55.49 test_loss 1.434999942779541 test_acc 54.98 test_fscore 56.88 Peak Mem 213.75MB time 2.56
+epoch 64 train_loss 0.7418000102043152 train_acc 65.84 train_fscore 66.71 valid_loss 1.7136000394821167 valid_acc 52.98 val_fscore 54.37 test_loss 1.4910999536514282 test_acc 53.41 test_fscore 55.81 Peak Mem 263.2MB time 2.48
+epoch 65 train_loss 0.7286999821662903 train_acc 66.74 train_fscore 67.53 valid_loss 1.7705999612808228 valid_acc 54.15 val_fscore 55.3 test_loss 1.4636000394821167 test_acc 54.94 test_fscore 57.03 Peak Mem 263.2MB time 2.57
+epoch 66 train_loss 0.7093999981880188 train_acc 66.42 train_fscore 67.21 valid_loss 1.7813999652862549 valid_acc 53.16 val_fscore 54.36 test_loss 1.5098999738693237 test_acc 53.6 test_fscore 55.76 Peak Mem 263.2MB time 2.92
+epoch 67 train_loss 0.7059999704360962 train_acc 67.24 train_fscore 67.95 valid_loss 1.7723000049591064 valid_acc 53.88 val_fscore 55.27 test_loss 1.4814000129699707 test_acc 54.48 test_fscore 56.66 Peak Mem 263.2MB time 2.79
+epoch 68 train_loss 0.6991999745368958 train_acc 67.35 train_fscore 68.04 valid_loss 1.7589000463485718 valid_acc 53.43 val_fscore 54.91 test_loss 1.496000051498413 test_acc 54.67 test_fscore 57.02 Peak Mem 263.2MB time 2.51
+epoch 69 train_loss 0.6944000124931335 train_acc 67.37 train_fscore 68.07 valid_loss 1.725600004196167 valid_acc 54.51 val_fscore 55.56 test_loss 1.4718999862670898 test_acc 54.18 test_fscore 56.32 Peak Mem 263.2MB time 2.55
+epoch 70 train_loss 0.6711000204086304 train_acc 67.73 train_fscore 68.41 valid_loss 1.7727999687194824 valid_acc 54.78 val_fscore 55.76 test_loss 1.507099986076355 test_acc 54.83 test_fscore 56.8 Peak Mem 263.2MB time 2.42
+epoch 71 train_loss 0.6586999893188477 train_acc 67.98 train_fscore 68.57 valid_loss 1.9050999879837036 valid_acc 52.71 val_fscore 54.17 test_loss 1.5472999811172485 test_acc 54.02 test_fscore 56.39 Peak Mem 263.2MB time 2.5
+epoch 72 train_loss 0.6561999917030334 train_acc 68.45 train_fscore 69.05 valid_loss 1.8705999851226807 valid_acc 53.7 val_fscore 54.8 test_loss 1.544100046157837 test_acc 53.98 test_fscore 56.04 Peak Mem 263.2MB time 2.56
+epoch 73 train_loss 0.6450999975204468 train_acc 68.81 train_fscore 69.43 valid_loss 1.8631000518798828 valid_acc 54.06 val_fscore 54.66 test_loss 1.5305999517440796 test_acc 53.87 test_fscore 55.64 Peak Mem 263.2MB time 2.35
+epoch 74 train_loss 0.6378999948501587 train_acc 69.23 train_fscore 69.8 valid_loss 1.8210999965667725 valid_acc 53.34 val_fscore 54.62 test_loss 1.5364999771118164 test_acc 53.68 test_fscore 55.91 Peak Mem 263.2MB time 2.56
+epoch 75 train_loss 0.6295999884605408 train_acc 69.55 train_fscore 70.14 valid_loss 1.895900011062622 valid_acc 53.7 val_fscore 54.47 test_loss 1.5515999794006348 test_acc 55.25 test_fscore 56.98 Peak Mem 263.2MB time 2.58
+epoch 76 train_loss 0.6211000084877014 train_acc 69.52 train_fscore 70.05 valid_loss 1.9177000522613525 valid_acc 54.42 val_fscore 54.89 test_loss 1.5749000310897827 test_acc 54.21 test_fscore 55.83 Peak Mem 263.2MB time 2.52
+epoch 77 train_loss 0.5982000231742859 train_acc 70.17 train_fscore 70.65 valid_loss 1.9306999444961548 valid_acc 54.69 val_fscore 55.52 test_loss 1.573799967765808 test_acc 55.13 test_fscore 56.9 Peak Mem 263.2MB time 2.54
+epoch 78 train_loss 0.5889999866485596 train_acc 70.61 train_fscore 71.12 valid_loss 1.9168000221252441 valid_acc 55.96 val_fscore 56.0 test_loss 1.5152000188827515 test_acc 56.9 test_fscore 57.9 Peak Mem 263.2MB time 2.56
+epoch 79 train_loss 0.5738000273704529 train_acc 71.23 train_fscore 71.64 valid_loss 1.9850000143051147 valid_acc 54.69 val_fscore 55.45 test_loss 1.5850000381469727 test_acc 55.02 test_fscore 56.83 Peak Mem 263.2MB time 2.58
+epoch 80 train_loss 0.578000009059906 train_acc 71.07 train_fscore 71.56 valid_loss 1.9977999925613403 valid_acc 53.34 val_fscore 54.58 test_loss 1.5973000526428223 test_acc 53.95 test_fscore 56.17 Peak Mem 263.2MB time 2.94
+epoch 81 train_loss 0.5644999742507935 train_acc 71.88 train_fscore 72.32 valid_loss 2.031399965286255 valid_acc 54.87 val_fscore 55.8 test_loss 1.6319999694824219 test_acc 55.63 test_fscore 57.31 Peak Mem 263.2MB time 2.63
+epoch 82 train_loss 0.5554999709129333 train_acc 71.17 train_fscore 71.53 valid_loss 2.0348000526428223 valid_acc 55.87 val_fscore 55.67 test_loss 1.568600058555603 test_acc 56.7 test_fscore 57.73 Peak Mem 263.2MB time 2.58
+epoch 83 train_loss 0.5509999990463257 train_acc 71.92 train_fscore 72.28 valid_loss 2.064500093460083 valid_acc 54.96 val_fscore 55.43 test_loss 1.603700041770935 test_acc 55.13 test_fscore 56.71 Peak Mem 263.2MB time 2.6
+epoch 84 train_loss 0.5310999751091003 train_acc 72.14 train_fscore 72.47 valid_loss 2.061500072479248 valid_acc 55.05 val_fscore 55.46 test_loss 1.6266000270843506 test_acc 55.56 test_fscore 56.92 Peak Mem 263.2MB time 2.53
+  >> Saved Best Model to logs/MELD/bclstm_fixed_seed42.pt (Val F1: 57.16)
+epoch 85 train_loss 0.5171999931335449 train_acc 72.72 train_fscore 73.06 valid_loss 2.0906999111175537 valid_acc 57.22 val_fscore 57.16 test_loss 1.6090999841690063 test_acc 57.51 test_fscore 58.38 Peak Mem 263.2MB time 2.54
+epoch 86 train_loss 0.5121999979019165 train_acc 73.16 train_fscore 73.41 valid_loss 2.1663999557495117 valid_acc 55.69 val_fscore 55.51 test_loss 1.6367000341415405 test_acc 57.01 test_fscore 57.78 Peak Mem 213.75MB time 2.51
+epoch 87 train_loss 0.5002999901771545 train_acc 73.39 train_fscore 73.67 valid_loss 2.1672000885009766 valid_acc 55.05 val_fscore 55.11 test_loss 1.673699975013733 test_acc 55.71 test_fscore 57.04 Peak Mem 263.2MB time 2.4
+epoch 88 train_loss 0.501800000667572 train_acc 74.14 train_fscore 74.45 valid_loss 2.1275999546051025 valid_acc 54.06 val_fscore 54.32 test_loss 1.6359000205993652 test_acc 56.9 test_fscore 57.94 Peak Mem 263.2MB time 2.4
+epoch 89 train_loss 0.48350000381469727 train_acc 73.98 train_fscore 74.22 valid_loss 2.1872000694274902 valid_acc 54.78 val_fscore 55.27 test_loss 1.6592999696731567 test_acc 57.51 test_fscore 58.69 Peak Mem 263.2MB time 2.56
+epoch 90 train_loss 0.47999998927116394 train_acc 74.18 train_fscore 74.43 valid_loss 2.1352999210357666 valid_acc 54.87 val_fscore 55.41 test_loss 1.6799999475479126 test_acc 56.09 test_fscore 57.55 Peak Mem 263.2MB time 2.57
+epoch 91 train_loss 0.4659999907016754 train_acc 74.84 train_fscore 75.07 valid_loss 2.2690999507904053 valid_acc 53.7 val_fscore 54.63 test_loss 1.7732000350952148 test_acc 55.29 test_fscore 57.0 Peak Mem 263.2MB time 2.52
+epoch 92 train_loss 0.4544000029563904 train_acc 74.97 train_fscore 75.18 valid_loss 2.2727999687194824 valid_acc 54.42 val_fscore 54.6 test_loss 1.7461999654769897 test_acc 55.86 test_fscore 57.12 Peak Mem 263.2MB time 2.36
+epoch 93 train_loss 0.45590001344680786 train_acc 75.75 train_fscore 75.95 valid_loss 2.256999969482422 valid_acc 54.06 val_fscore 54.55 test_loss 1.7752000093460083 test_acc 55.44 test_fscore 56.8 Peak Mem 263.2MB time 2.47
+epoch 94 train_loss 0.4440999925136566 train_acc 75.82 train_fscore 76.01 valid_loss 2.314300060272217 valid_acc 53.34 val_fscore 53.72 test_loss 1.7438000440597534 test_acc 56.28 test_fscore 57.36 Peak Mem 263.2MB time 2.79
+epoch 95 train_loss 0.4307999908924103 train_acc 75.94 train_fscore 76.11 valid_loss 2.2857000827789307 valid_acc 54.78 val_fscore 55.31 test_loss 1.7769999504089355 test_acc 56.13 test_fscore 57.6 Peak Mem 263.2MB time 3.17
+epoch 96 train_loss 0.4196000099182129 train_acc 76.44 train_fscore 76.58 valid_loss 2.3989999294281006 valid_acc 55.14 val_fscore 55.17 test_loss 1.794600009918213 test_acc 57.89 test_fscore 58.74 Peak Mem 263.2MB time 2.53
+epoch 97 train_loss 0.40779998898506165 train_acc 76.57 train_fscore 76.72 valid_loss 2.4230000972747803 valid_acc 57.22 val_fscore 56.65 test_loss 1.7689000368118286 test_acc 58.74 test_fscore 58.89 Peak Mem 263.2MB time 2.49
+epoch 98 train_loss 0.40720000863075256 train_acc 77.62 train_fscore 77.77 valid_loss 2.3845999240875244 valid_acc 55.69 val_fscore 55.69 test_loss 1.7920000553131104 test_acc 56.36 test_fscore 57.39 Peak Mem 263.2MB time 2.56
+epoch 99 train_loss 0.39259999990463257 train_acc 77.25 train_fscore 77.38 valid_loss 2.4207000732421875 valid_acc 54.33 val_fscore 54.54 test_loss 1.7980999946594238 test_acc 57.7 test_fscore 58.69 Peak Mem 263.2MB time 2.5
+epoch 100 train_loss 0.39399999380111694 train_acc 77.71 train_fscore 77.87 valid_loss 2.398699998855591 valid_acc 55.96 val_fscore 55.11 test_loss 1.8026000261306763 test_acc 58.2 test_fscore 58.14 Peak Mem 263.2MB time 2.43
+Test performance..
+Loss 1.6090999841690063 F1-score 58.38
+Average Peak Mem: 255.29MB | Average Epoch Time: 2.49s
+              precision    recall  f1-score   support
+
+     Neutral     0.7892    0.6855    0.7337    1256.0
+    Surprise     0.4408    0.6619    0.5292     281.0
+        Fear     0.1375    0.2200    0.1692      50.0
+     Sadness     0.3125    0.3606    0.3348     208.0
+         Joy     0.5276    0.5697    0.5478     402.0
+     Disgust     0.2000    0.2647    0.2278      68.0
+       Anger     0.4783    0.3507    0.4047     345.0
+
+    accuracy                         0.5751    2610.0
+   macro avg     0.4123    0.4447    0.4210    2610.0
+weighted avg     0.6045    0.5751    0.5838    2610.0
+
+[[861.  97.  29.  97.  93.  23.  56.]
+ [ 21. 186.   4.  13.  34.  10.  13.]
+ [ 10.  12.  11.   9.   3.   2.   3.]
+ [ 53.  17.  11.  75.  18.   9.  25.]
+ [ 72.  46.   7.  16. 229.   6.  26.]
+ [ 21.   9.   3.   7.   1.  18.   9.]
+ [ 53.  55.  15.  23.  56.  22. 121.]]

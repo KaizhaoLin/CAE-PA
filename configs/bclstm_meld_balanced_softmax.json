@@ -1,0 +1,17 @@
+{
+  "dataset": "meld",
+  "driver": "losses_meld",
+  "args": {
+    "control_loss": "BSCE",
+    "seed": 42,
+    "epochs": 100,
+    "lr": 0.0001,
+    "batch_size": 128,
+    "l2": 1e-05,
+    "dropout": 0.25,
+    "num_workers": 4,
+    "no_cuda": false,
+    "imbalance_ratio": 1.0,
+    "scale_factor": 0.5
+  }
+}

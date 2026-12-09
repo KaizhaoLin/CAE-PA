@@ -1,0 +1,10 @@
+# Versions used by the experiment environment (Linux x86_64, Python 3.10.19).
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+torch==2.5.1+cu121
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+joblib==1.5.3
+threadpoolctl==3.6.0

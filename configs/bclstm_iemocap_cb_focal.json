@@ -1,0 +1,29 @@
+{
+  "driver": "ablation_iemocap",
+  "dataset": "iemocap",
+  "args": {
+    "no_cuda": false,
+    "lr": 0.0001,
+    "l2": 1e-05,
+    "dropout": 0.5,
+    "batch_size": 64,
+    "epochs": 100,
+    "attention": true,
+    "use_gaussian": false,
+    "use_gen": false,
+    "warmup_gen": 60,
+    "deceive_scale": false,
+    "balance_weight": false,
+    "radius_strategy": "inverse",
+    "scale_factor": 1.0,
+    "tau": 0.6,
+    "alpha": 0.05,
+    "imbalance_ratio": 100.0,
+    "seed": 42,
+    "num_workers": 4,
+    "pin_memory": true,
+    "tau_pa": 0.6,
+    "augmentation": "prototype",
+    "control_loss": "CB-Focal"
+  }
+}
